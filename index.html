@@ -279,7 +279,7 @@ S.party.concat(S.box).forEach(m=>{dex(m);dex(m)});
 const bump=k=>S.c[k]=(S.c[k]||0)+1;
 /* ---------- Cảnh 3D ---------- */
 const renderer=new THREE.WebGLRenderer({canvas:$('c'),antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;const scene=new THREE.Scene();scene.background=new THREE.Color(0x9bdcff);scene.fog=new THREE.Fog(0x9bdcff,45,95);
+renderer.setPixelRatio(Math.min(Math.max(devicePixelRatio,1.5),2.5));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;const scene=new THREE.Scene();scene.background=new THREE.Color(0x9bdcff);scene.fog=new THREE.Fog(0x9bdcff,45,95);
 const cam=new THREE.PerspectiveCamera(52,1,.1,3000);
 function resize(){renderer.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
 addEventListener('resize',resize);resize();
@@ -359,7 +359,7 @@ function house(parent,x,z,rot,roof,tower){const h=new THREE.Group();h.position.s
  else{part(h,'b',0x9b9689,0,.5,0,3.9,1,3.1);part(h,'b',0xa0703f,0,1.9,0,3.5,1.8,2.8);for(const k of[-1,1])part(h,'b',0x6e4a28,k*1.73,1.9,0,.14,1.8,2.8,false);part(h,'c',0xd2a24c,0,3.6,0,3.4,2.1,3.4).rotation.y=Math.PI/4;part(h,'c',0xa87532,0,4.7,0,1.7,1.4,1.7).rotation.y=Math.PI/4;part(h,'c',roof,0,3.46,0,3.5,.25,3.5,false).rotation.y=Math.PI/4;part(h,'b',0x7a6a5a,1.2,4.6,-.6,.5,1.6,.5);part(h,'b',0x5a3a22,0,.9,1.42,.9,1.8,.12);for(const k of[-1,1])part(h,'b',0xffd27a,k*1.2,1.8,1.42,.6,.6,.08)}
  solids.push([x,z,2.3])}
 const labels={};
-function label(text){let t=labels[text];if(!t){const c=document.createElement('canvas');c.width=512;c.height=96;const x=c.getContext('2d');x.font='bold 46px Segoe UI,sans-serif';const w=Math.min(500,x.measureText(text).width+44);
+function label(text){let t=labels[text];if(!t){const c=document.createElement('canvas');c.width=1024;c.height=192;const x=c.getContext('2d');x.scale(2,2);x.font='bold 46px Segoe UI,sans-serif';const w=Math.min(500,x.measureText(text).width+44);
  x.fillStyle='#fffdf6';x.strokeStyle='#24304a';x.lineWidth=7;x.beginPath();x.rect((512-w)/2,10,w,74);x.fill();x.stroke();x.fillStyle='#24304a';x.textAlign='center';x.textBaseline='middle';x.fillText(text,256,49);t=labels[text]=new THREE.CanvasTexture(c)}
  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false}));sp.scale.set(3.2,.6,1);return sp}
 const rivers=[],spin=[],groups={},smokes=[];
@@ -1143,7 +1143,7 @@ function drawArena(W,H,t){const{gy,s,se,ax,bx}=arenaBox(W,H),L=0,top=0,bw=W,bot=
  for(const f of fx)oval(X,sx(along(f.m.position)),gy-f.m.position.y*s*.8,s*.08,s*.08,'#'+f.m.material.color.getHexString(),false);
  if(B.ball){const p=B.ball.m.position;oval(X,sx(along(p)),gy-p.y*s*.8,s*.25,s*.25,'#7ef0ff')}
  X.restore()}
-function draw2d(){const W=innerWidth,H=innerHeight,d=Math.min(devicePixelRatio,2),cv=$('d2');if(cv.width!==W*d||cv.height!==H*d){cv.width=W*d;cv.height=H*d}X.setTransform(d,0,0,d,0,0);
+function draw2d(){const W=innerWidth,H=innerHeight,d=Math.min(Math.max(devicePixelRatio,1.5),2.5),cv=$('d2');if(cv.width!==W*d||cv.height!==H*d){cv.width=W*d;cv.height=H*d}X.setTransform(d,0,0,d,0,0);
  yaw=0;const t=clock.elapsedTime;
  if(B){drawArena(W,H,t);return}V.x=B?(B.pp.x+B.ep.x)/2:me.position.x;V.z=B?(B.pp.z+B.ep.z)/2:me.position.z;V.k=B?Math.min(W/11,H/11):Math.max(W,H)/56/zoom;const k=V.k;
  X.fillStyle='#35b4d8';X.fillRect(0,0,W,H);
@@ -3233,5 +3233,13 @@ const shopGia=openShop;openShop=()=>{shopGia();const p=$('panel');
   if(price[1]!=null)add(price[1],'💎',()=>S.bag.crystal||0,c=>S.bag.crystal-=c);
   old.replaceWith(box)})};
 </script>
+<style>/* chữ to, rõ hơn trong Shop và các bảng */
+#panel{font-size:15px;color:#111a30;-webkit-font-smoothing:antialiased}
+#panel h2{font-size:23px}#panel h3{font-size:18px}
+#panel .row{border-color:#8f9ac0;background:#fff;line-height:1.45}
+#panel .row b{font-size:16px}
+#panel button{font-size:15px;font-weight:700;color:#111a30}
+#panel button:disabled{opacity:.7;color:#333}
+</style>
 </body>
 </html>
